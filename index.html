@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আল্লাহর ৯৯টি নাম</title>
+    
+    <!-- Fonts Import -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+    </style>
+
+    <style>
+        :root {
+            --primary-color: #6a1b9a; /* Deep Purple */
+            --secondary-color: #9c27b0; /* Light Purple */
+            --accent-color: #f3e5f5; /* Very Light Purple Background */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            background-image: linear-gradient(135deg, #fdfbfd 0%, #f4f0ff 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(106, 27, 154, 0.3);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        /* Grid Layout */
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(106, 27, 154, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(106, 27, 154, 0.15);
+            border-color: rgba(106, 27, 154, 0.2);
+        }
+
+        /* Number Badge */
+        .number-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Arabic Text */
+        .arabic-name {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin: 1rem 0 0.5rem 0;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* English Transliteration */
+        .english-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Bangla Meaning */
+        .bangla-meaning {
+            font-size: 1rem;
+            color: var(--text-light);
+            border-top: 1px solid #eeeeee;
+            width: 100%;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        /* Decorative Elements */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--white);
+            color: var(--text-light);
+            border-top: 1px solid #eee;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .names-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>আল্লাহর ৯৯ নাম</h1>
+        <p>The 99 Beautiful Names of Allah (Asma-ul-Husna)</p>
+    </header>
+
+    <div class="container">
+        <div class="names-grid" id="names-container">
+            <!-- Cards will be injected here by JavaScript -->
+            <div class="card" style="display: flex; justify-content: center; align-items: center; height: 200px;">
+                <p>Loading names...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Created by Zawad Shahriar</p>
+    </footer>
+
+    <script>
+        // Set Footer Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Data: 99 Names of Allah
+        const namesOfAllah = [
+            { id: 1, arabic: "الله", english: "Allah", bangla: "আল্লাহ", meaning: "The Greatest Name" },
+            { id: 2, arabic: "الرَّحْمَنُ", english: "Ar-Rahman", bangla: "আর-রাহমান", meaning: "পরম দয়ালু" },
+            { id: 3, arabic: "الرَّحِيمُ", english: "Ar-Raheem", bangla: "আর-রাহীম", meaning: "অতি মেহেরবান" },
+            { id: 4, arabic: "الْمَلِكُ", english: "Al-Malik", bangla: "আল-মালিক", meaning: "সর্বাধিপতি" },
+            { id: 5, arabic: "الْقُدُّوسُ", english: "Al-Quddus", bangla: "আল-কুদ্দুস", meaning: "নিষ্কলুষ/অতি পবিত্র" },
+            { id: 6, arabic: "السَّلاَمُ", english: "As-Salam", bangla: "আস-সালাম", meaning: "শান্তি বিধায়ক" },
+            { id: 7, arabic: "الْمُؤْمِنُ", english: "Al-Mu'min", bangla: "আল-মুমিন", meaning: "নিরাপত্তা বিধায়ক" },
+            { id: 8, arabic: "الْمُهَيْمِنُ", english: "Al-Muhaymin", bangla: "আল-মুহাইমিন", meaning: "রক্ষনাবেক্ষণকারী" },
+            { id: 9, arabic: "الْعَزِيزُ", english: "Al-Aziz", bangla: "আল-আযীয", meaning: "মহাপরাক্রমশালী" },
+            { id: 10, arabic: "الْجَبَّارُ", english: "Al-Jabbar", bangla: "আল-জাব্বার", meaning: "মহাপ্রতাপশালী" },
+            { id: 11, arabic: "الْمُتَكَبِّرُ", english: "Al-Mutakabbir", bangla: "আল-মুতাকাব্বির", meaning: "অহংকারের ন্যায্য অধিকারী" },
+            { id: 12, arabic: "الْخَالِقُ", english: "Al-Khaliq", bangla: "আল-খালিক্ব", meaning: "সৃষ্টিকর্তা" },
+            { id: 13, arabic: "الْبَارِئُ", english: "Al-Bari", bangla: "আল-বারী", meaning: "সঠিকভাবে সৃষ্টিকারী" },
+            { id: 14, arabic: "الْمُصَوِّرُ", english: "Al-Musawwir", bangla: "আল-মুসাব্বির", meaning: "আকৃতিদানকারী" },
+            { id: 15, arabic: "الْغَفَّارُ", english: "Al-Ghaffar", bangla: "আল-গাফফার", meaning: "অসীম ক্ষমাশীল" },
+            { id: 16, arabic: "الْقَهَّارُ", english: "Al-Qahhar", bangla: "আল-কাহ্হার", meaning: "মহা কঠোর/পরাক্রমশালী" },
+            { id: 17, arabic: "الْوَهَّابُ", english: "Al-Wahhab", bangla: "আল-ওয়াহ্হাব", meaning: "মহা দাতা" },
+            { id: 18, arabic: "الرَّزَّاقُ", english: "Ar-Razzaq", bangla: "আর-রাজ্জাক", meaning: "রিজিকদাতা" },
+            { id: 19, arabic: "الْفَتَّاحُ", english: "Al-Fattah", bangla: "আল-ফাত্তাহ", meaning: "মহাবিজয়ী" },
+            { id: 20, arabic: "الْعَلِيمُ", english: "Al-Alim", bangla: "আল-আলিম", meaning: "সর্বজ্ঞানী" },
+            { id: 21, arabic: "الْقَابِضُ", english: "Al-Qabid", bangla: "আল-ক্বাবিদ", meaning: "সংকীর্ণকারী" },
+            { id: 22, arabic: "الْبَاسِطُ", english: "Al-Basit", bangla: "আল-বাসিত", meaning: "প্রশস্তকারী" },
+            { id: 23, arabic: "الْخَافِضُ", english: "Al-Khafid", bangla: "আল-খাফিদ", meaning: "অবনতকারী" },
+            { id: 24, arabic: "الرَّافِعُ", english: "Ar-Rafi", bangla: "আর-রাফি", meaning: "উন্নতকারী" },
+            { id: 25, arabic: "الْمُعِزُّ", english: "Al-Mu'izz", bangla: "আল-মুইজ্ব", meaning: "সম্মান দাতা" },
+            { id: 26, arabic: "الْمُذِلُّ", english: "Al-Muzil", bangla: "আল-মুযিল", meaning: "অপদস্থকারী" },
+            { id: 27, arabic: "السَّمِيعُ", english: "As-Sami", bangla: "আস-সামি", meaning: "সর্বশ্রোতা" },
+            { id: 28, arabic: "الْبَصِيرُ", english: "Al-Basir", bangla: "আল-বাসির", meaning: "সর্বদ্রষ্টা" },
+            { id: 29, arabic: "الْحَكَمُ", english: "Al-Hakam", bangla: "আল-হাকাম", meaning: "মহাবিচারক" },
+            { id: 30, arabic: "الْعَدْلُ", english: "Al-Adl", bangla: "আল-আদল", meaning: "ন্যায়বিচারক" },
+            { id: 31, arabic: "اللَّطِيفُ", english: "Al-Latif", bangla: "আল-লাতীফ", meaning: "সূক্ষ্মদর্শী" },
+            { id: 32, arabic: "الْخَبِيرُ", english: "Al-Khabir", bangla: "আল-খাবীর", meaning: "মহা সংবাদরক্ষক" },
+            { id: 33, arabic: "الْحَلِيمُ", english: "Al-Halim", bangla: "আল-হালীম", meaning: "মহা সহনশীল" },
+            { id: 34, arabic: "الْعَظِيمُ", english: "Al-Azim", bangla: "আল-আজীম", meaning: "অতি মর্যাদাবান" },
+            { id: 35, arabic: "الْغَفُورُ", english: "Al-Ghafur", bangla: "আল-গাফুর", meaning: "ক্ষমাশীল" },
+            { id: 36, arabic: "الشَّكُورُ", english: "Ash-Shakur", bangla: "আশ-শাকুর", meaning: "গুণগ্রাহী" },
+            { id: 37, arabic: "الْعَلِيُّ", english: "Al-Ali", bangla: "আল-আলী", meaning: "মহিমান্বিত" },
+            { id: 38, arabic: "الْكَبِيرُ", english: "Al-Kabir", bangla: "আল-কাবীর", meaning: "অতিবড়" },
+            { id: 39, arabic: "الْحَفِيظُ", english: "Al-Hafiz", bangla: "আল-হাফীজ", meaning: "মহারক্ষক" },
+            { id: 40, arabic: "الْمُقِيتُ", english: "Al-Muqit", bangla: "আল-মুক্বীত", meaning: "সবার রুজি ও সামর্থ্যদানকারী" },
+            { id: 41, arabic: "الْحَسِيبُ", english: "Al-Hasib", bangla: "আল-হাসীব", meaning: "মহা হিসাব গ্রহণকারী" },
+            { id: 42, arabic: "الْجَلِيلُ", english: "Al-Jalil", bangla: "আল-জলীল", meaning: "মহা বুজুর্গ" },
+            { id: 43, arabic: "الْكَرِيمُ", english: "Al-Karim", bangla: "আল-কারীম", meaning: "মহা সম্মানিত" },
+            { id: 44, arabic: "الرَّقِيبُ", english: "Ar-Raqib", bangla: "আর-রকীব", meaning: "মহা পাহারাদার" },
+            { id: 45, arabic: "الْمُجِيبُ", english: "Al-Mujib", bangla: "আল-মুজীব", meaning: "কবুলকারী" },
+            { id: 46, arabic: "الْوَاسِعُ", english: "Al-Wasi", bangla: "আল-ওয়াসি", meaning: "সর্বব্যাপী" },
+            { id: 47, arabic: "الْحَكِيمُ", english: "Al-Hakim", bangla: "আল-হাকীম", meaning: "মহাজ্ঞানী" },
+            { id: 48, arabic: "الْوَدُودُ", english: "Al-Wadud", bangla: "আল-ওয়াদুদ", meaning: "প্রেমময় বন্ধু" },
+            { id: 49, arabic: "الْمَجِيدُ", english: "Al-Majid", bangla: "আল-মাজীদ", meaning: "মহিমান্বিত" },
+            { id: 50, arabic: "الْبَاعِثُ", english: "Al-Ba'ith", bangla: "আল-বাইছ", meaning: "পুনরুত্থানকারী" },
+            { id: 51, arabic: "الشَّهِيدُ", english: "Ash-Shahid", bangla: "আশ-শাহীদ", meaning: "সর্বত্র উপস্থিত" },
+            { id: 52, arabic: "الْحَقُّ", english: "Al-Haqq", bangla: "আল-হাক্ব", meaning: "পরম সত্য" },
+            { id: 53, arabic: "الْوَكِيلُ", english: "Al-Wakil", bangla: "আল-ওয়াকীল", meaning: "পরম নির্ভরযোগ্য" },
+            { id: 54, arabic: "الْقَوِيُّ", english: "Al-Qawiyy", bangla: "আল-ক্বভী", meaning: "পরম শক্তিধর" },
+            { id: 55, arabic: "الْمَتِينُ", english: "Al-Matin", bangla: "আল-মাতীন", meaning: "সুদৃঢ়" },
+            { id: 56, arabic: "الْوَلِيُّ", english: "Al-Wali", bangla: "আল-ওয়ালী", meaning: "অভিভাবক" },
+            { id: 57, arabic: "الْحَمِيدُ", english: "Al-Hamid", bangla: "আল-হামীদ", meaning: "প্রশংসিত" },
+            { id: 58, arabic: "الْمُحْصِي", english: "Al-Muhsi", bangla: "আল-মুহসী", meaning: "হিসাবরক্ষক" },
+            { id: 59, arabic: "الْمُبْدِئُ", english: "Al-Mubdi", bangla: "আল-মুবদি", meaning: "আদি স্রষ্টা" },
+            { id: 60, arabic: "الْمُعِيدُ", english: "Al-Mu'id", bangla: "আল-মুঈদ", meaning: "পুনঃসৃজনকারী" },
+            { id: 61, arabic: "الْمُحْيِي", english: "Al-Muhyi", bangla: "আল-মুহ্‌য়ী", meaning: "জীবনদানকারী" },
+            { id: 62, arabic: "الْمُمِيتُ", english: "Al-Mumit", bangla: "আল-মুমীত", meaning: "মৃত্যুদানকারী" },
+            { id: 63, arabic: "الْحَيُّ", english: "Al-Hayy", bangla: "আল-হাইয়্য", meaning: "চিরঞ্জীব" },
+            { id: 64, arabic: "الْقَيُّومُ", english: "Al-Qayyum", bangla: "আল-কাইয়্যুম", meaning: "চিরস্থায়ী/ধারক" },
+            { id: 65, arabic: "الْوَاجِدُ", english: "Al-Wajid", bangla: "আল-ওয়াজিদ", meaning: "অফুরন্ত ভান্ডারের অধিকারী" },
+            { id: 66, arabic: "الْمَاجِدُ", english: "Al-Majid", bangla: "আল-মাজিদ", meaning: "মহান" },
+            { id: 67, arabic: "الْوَاحِدُ", english: "Al-Wahid", bangla: "আল-ওয়াহিদ", meaning: "এক" },
+            { id: 68, arabic: "الصَّمَدُ", english: "As-Samad", bangla: "আস-সামাদ", meaning: "অমুখাপেক্ষী" },
+            { id: 69, arabic: "الْقَادِرُ", english: "Al-Qadir", bangla: "আল-ক্বাদির", meaning: "সর্বশক্তিমান" },
+            { id: 70, arabic: "الْمُقْتَدِرُ", english: "Al-Muqtadir", bangla: "আল-মুক্বতাদির", meaning: "প্রভাবশালী" },
+            { id: 71, arabic: "الْمُقَدِّمُ", english: "Al-Muqaddim", bangla: "আল-মুক্বাদ্দিম", meaning: "অগ্রসরকারী" },
+            { id: 72, arabic: "الْمُؤَخِّرُ", english: "Al-Mu'akhkhir", bangla: "আল-মুয়াক্খির", meaning: "বিলম্বকারী" },
+            { id: 73, arabic: "الأَوَّلُ", english: "Al-Awwal", bangla: "আল-আউয়াল", meaning: "অনাদি" },
+            { id: 74, arabic: "الآخِرُ", english: "Al-Akhir", bangla: "আল-আখির", meaning: "অনন্ত" },
+            { id: 75, arabic: "الظَّاهِرُ", english: "Az-Zahir", bangla: "আজ-জাহির", meaning: "প্রকাশ্য" },
+            { id: 76, arabic: "الْبَاطِنُ", english: "Al-Batin", bangla: "আল-বাতিন", meaning: "লুক্কায়িত" },
+            { id: 77, arabic: "الْوَالِي", english: "Al-Wali", bangla: "আল-ওয়ালী", meaning: "কার্যনির্বাহক" },
+            { id: 78, arabic: "الْمُتَعَالِي", english: "Al-Muta'ali", bangla: "আল-মুতাআলী", meaning: "সবার উপরে" },
+            { id: 79, arabic: "الْبَرُّ", english: "Al-Barr", bangla: "আল-বার্‌র", meaning: "কল্যাণময়" },
+            { id: 80, arabic: "التَّوَّابُ", english: "At-Tawwab", bangla: "আত-তাওয়াব", meaning: "তওবা কবুলকারী" },
+            { id: 81, arabic: "الْمُنْتَقِمُ", english: "Al-Muntaqim", bangla: "আল-মুনতাক্বিম", meaning: "প্রতিশোধ গ্রহণকারী" },
+            { id: 82, arabic: "الْعَفُوُّ", english: "Al-Afuww", bangla: "আল-আফুব্ব", meaning: "ক্ষমাকারী" },
+            { id: 83, arabic: "الرَّؤُوفُ", english: "Ar-Ra'uf", bangla: "আর-রউফ", meaning: "অতি স্নেহশীল" },
+            { id: 84, arabic: "مَالِكُ الْمُلْكِ", english: "Malik-ul-Mulk", bangla: "মালিকুল মুলক", meaning: "জগৎসমূহের মালিক" },
+            { id: 85, arabic: "ذُو الْجَلاَلِ وَالإِكْرَامِ", english: "Dhul-Jalal wal-Ikram", bangla: "জুল-জালালি ওয়াল-ইকরাম", meaning: "মহিমাম্বিত ও মহানুভব" },
+            { id: 86, arabic: "الْمُقْسِطُ", english: "Al-Muqsit", bangla: "আল-মুক্বসিত", meaning: "ন্যায়পরায়ণ" },
+            { id: 87, arabic: "الْجَامِعُ", english: "Al-Jami", bangla: "আল-জামি", meaning: "একত্রকারী" },
+            { id: 88, arabic: "الْغَنِيُّ", english: "Al-Ghani", bangla: "আল-গানী", meaning: "ধনী/অভাবমুক্ত" },
+            { id: 89, arabic: "الْمُغْنِي", english: "Al-Mughni", bangla: "আল-মুগনী", meaning: "অভাবমোচনকারী" },
+            { id: 90, arabic: "الْمَانِعُ", english: "Al-Mani", bangla: "আল-মানি", meaning: "প্রতিরোধকারী" },
+            { id: 91, arabic: "الضَّارُّ", english: "Ad-Darr", bangla: "আদ-দার্‌র", meaning: "অনিষ্টকারী (পরীক্ষার্থে)" },
+            { id: 92, arabic: "النَّافِعُ", english: "An-Nafi", bangla: "আন-নাফি", meaning: "উপকারকারী" },
+            { id: 93, arabic: "النُّورُ", english: "An-Nur", bangla: "আন-নূর", meaning: "জ্যোতি" },
+            { id: 94, arabic: "الْهَادِي", english: "Al-Hadi", bangla: "আল-হাদী", meaning: "পথপ্রদর্শক" },
+            { id: 95, arabic: "الْبَدِيعُ", english: "Al-Badi", bangla: "আল-বাদী", meaning: "অভিনব সৃষ্টিকারী" },
+            { id: 96, arabic: "الْبَاقِي", english: "Al-Baqi", bangla: "আল-বাকী", meaning: "চিরস্থায়ী" },
+            { id: 97, arabic: "الْوَارِثُ", english: "Al-Warith", bangla: "আল-ওয়ারিস", meaning: "উত্তরাধিকারী" },
+            { id: 98, arabic: "الرَّشِيدُ", english: "Ar-Rashid", bangla: "আর-রশীদ", meaning: "সঠিক পথের দিশারী" },
+            { id: 99, arabic: "الصَّبُورُ", english: "As-Sabur", bangla: "আস-সাবুর", meaning: "ধৈর্যশীল" }
+        ];
+
+        // Render Function
+        const renderNames = () => {
+            const container = document.getElementById('names-container');
+            container.innerHTML = ''; // Clear loading text
+
+            namesOfAllah.forEach(item => {
+                // Create Card Element
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('role', 'article');
+                card.setAttribute('aria-label', `${item.english} - ${item.meaning}`);
+
+                // Inner HTML Structure
+                card.innerHTML = `
+                    <div class="number-badge">${item.id}</div>
+                    <div class="arabic-name">${item.arabic}</div>
+                    <div class="english-name">${item.english}</div>
+                    <div class="bangla-meaning">
+                        <strong>${item.bangla}</strong>
+                        <br>
+                        <small>${item.meaning}</small>
+                    </div>
+                `;
+
+                // Add to container
+                container.appendChild(card);
+            });
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', renderNames);
+
+    </script>
+</body>
+</html>
